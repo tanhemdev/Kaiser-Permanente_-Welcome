@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Get your KP CareStart welcome email</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, friendly  IDEA the welcome email's own header card  PICTURE the card itself
+   COLOUR KP blue on pale blue  TYPE Montserrat  LAYOUT one centred column */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#F4F8FB;color:#0D1C3D;font:16px/1.5 Montserrat,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.card{max-width:460px;margin:0 auto;padding:28px 18px 40px}
+.top{background:#006BA7;color:#fff;border-radius:16px 16px 0 0;padding:18px 22px;font-weight:800;letter-spacing:1.5px;font-size:14px}
+.box{background:#fff;border-radius:0 0 16px 16px;padding:24px 22px;box-shadow:0 2px 12px rgba(13,28,61,.08)}
+h1{font-size:26px;line-height:1.15;margin:0 0 8px}
+p{margin:0 0 18px;color:#4A5B78;font-size:15px}
+label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+input{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:1.5px solid #C9D8E4;border-radius:12px;margin:0 0 16px;background:#fff;color:#0D1C3D}
+input:focus{outline:3px solid #9FD0EA;border-color:#006BA6}
+.btn{display:block;width:100%;font:inherit;font-weight:800;font-size:17px;background:#006BA6;color:#fff;border:0;border-radius:12px;padding:15px;cursor:pointer;min-height:50px;text-align:center;text-decoration:none}
+.btn:disabled{opacity:.6}
+.btn.sec{background:#E6F2F8;color:#006BA6;margin-top:10px}
+.btn:focus-visible{outline:3px solid #0D1C3D;outline-offset:2px}
+#msg{min-height:22px;margin:14px 0 0;font-weight:700;font-size:15px}
+.ok{color:#007A5E}.err{color:#B3261E}
+.fine{font-size:12px;color:#6B7A93;margin:18px 0 0}
+#done{display:none}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top">KAISER PERMANENTE &middot; CareStart</div>
+  <div class="box">
+    <div id="ask">
+      <h1>Get your welcome email</h1>
+      <p>Enter your first name and email. We&rsquo;ll send your personalized CareStart welcome email straight to your inbox.</p>
+      <form id="f" method="POST" target="sink" action="https://docs.google.com/forms/d/e/1FAIpQLSdfu-wi8y6mUjcSrPYi-xWpWkyKbQbpzzEu7elIUTPT6S8_VQ/formResponse" novalidate>
+        <label for="n">First name</label>
+        <input id="n" name="entry.2052516492" autocomplete="given-name" required maxlength="30">
+        <label for="e">Email</label>
+        <input id="e" name="entry.224557102" type="email" autocomplete="email" inputmode="email" required>
+        <button class="btn" id="b" type="submit">Send it to me</button>
+      </form>
+      <div id="msg" role="status"></div>
+    </div>
+    <div id="done">
+      <h1 id="doneH">Sent!</h1>
+      <p>Check your inbox in a minute. If you don&rsquo;t see it, look in Promotions or Spam.</p>
+      <a class="btn" id="watch" href="../">Watch your welcome video now</a>
+      <button class="btn sec" id="again" type="button">Send to another address</button>
+    </div>
+    <p class="fine">Student concept prototype by the UC Berkeley Fung Fellowship. Not an official Kaiser Permanente communication. Your email is used only to send this one message.</p>
+  </div>
+</div>
+<iframe name="sink" title="" style="display:none" aria-hidden="true"></iframe>
+<script>
+{
+  const f=document.getElementById('f'), n=document.getElementById('n'), e=document.getElementById('e'),
+        b=document.getElementById('b'), msg=document.getElementById('msg');
+  const say=(t,c)=>{ msg.textContent=t; msg.className=c||''; };
+  const clean=v=>{ v=(v||'').trim().split(/\s+/)[0]||''; return v.charAt(0).toUpperCase()+v.slice(1); };
+  f.addEventListener('submit',ev=>{
+    const first=clean(n.value), mail=e.value.trim();
+    if(!first){ ev.preventDefault(); say('Please enter your first name.','err'); n.focus(); return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){ ev.preventDefault(); say('Please enter a valid email address.','err'); e.focus(); return; }
+    n.value=first; e.value=mail;
+    b.disabled=true; b.textContent='Sending...'; say('');
+    // the form posts into the hidden frame; show the confirmation once it has gone
+    setTimeout(()=>{
+      const ascii=first.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z-]/g,'');
+      document.getElementById('doneH').textContent='Sent, '+first+'!';
+      document.getElementById('watch').href='../'+(ascii?'?name='+encodeURIComponent(ascii):'');
+      document.getElementById('ask').style.display='none';
+      document.getElementById('done').style.display='block';
+      b.disabled=false; b.textContent='Send it to me';
+    },1200);
+  });
+  document.getElementById('again').addEventListener('click',()=>{
+    f.reset(); document.getElementById('done').style.display='none'; document.getElementById('ask').style.display='block'; n.focus();
+  });
+}
+</script>
+</body>
+</html>
