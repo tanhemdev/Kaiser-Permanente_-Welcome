@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Get your KP CareStart welcome email</title>
+<title>Start your KP CareStart welcome</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE calm, friendly  IDEA the welcome email's own header card  PICTURE the card itself
@@ -34,24 +34,25 @@ input:focus{outline:3px solid #9FD0EA;border-color:#006BA6}
   <div class="top">KAISER PERMANENTE &middot; CareStart</div>
   <div class="box">
     <div id="ask">
-      <h1>Get your welcome email</h1>
-      <p>Enter your first name and email. We&rsquo;ll send your personalized CareStart welcome email straight to your inbox.</p>
+      <h1>Start your CareStart welcome</h1>
+      <p>Enter your first name and email. We&rsquo;ll email you your personalized welcome, then open your CareStart dashboard with your own welcome video.</p>
       <form id="f" method="POST" target="sink" action="https://docs.google.com/forms/d/e/1FAIpQLSdfu-wi8y6mUjcSrPYi-xWpWkyKbQbpzzEu7elIUTPT6S8_VQ/formResponse" novalidate>
         <label for="n">First name</label>
         <input id="n" name="entry.2052516492" autocomplete="given-name" required maxlength="30">
         <label for="e">Email</label>
         <input id="e" name="entry.224557102" type="email" autocomplete="email" inputmode="email" required>
-        <button class="btn" id="b" type="submit">Send it to me</button>
+        <button class="btn" id="b" type="submit">Start my welcome</button>
       </form>
       <div id="msg" role="status"></div>
     </div>
     <div id="done">
       <h1 id="doneH">Sent!</h1>
-      <p>Check your inbox in a minute. If you don&rsquo;t see it, look in Promotions or Spam.</p>
-      <a class="btn" id="watch" href="../">Watch your welcome video now</a>
+      <p>Your welcome email is on its way (check Promotions or Spam if you don&rsquo;t see it). Opening your dashboard now&hellip;</p>
+      <a class="btn" id="dash" href="https://kinder-care-roadmap.lovable.app/">Open my dashboard</a>
+      <a class="btn sec" id="watch" href="../">Watch the video on its own</a>
       <button class="btn sec" id="again" type="button">Send to another address</button>
     </div>
-    <p class="fine">Student concept prototype by the UC Berkeley Fung Fellowship. Not an official Kaiser Permanente communication. Your email is used only to send this one message.</p>
+    <p class="fine">Student concept prototype by the UC Berkeley Fung Fellowship. Not an official Kaiser Permanente communication. Your email is used only to send your welcome message.</p>
   </div>
 </div>
 <iframe name="sink" title="" style="display:none" aria-hidden="true"></iframe>
@@ -74,7 +75,10 @@ input:focus{outline:3px solid #9FD0EA;border-color:#006BA6}
       document.getElementById('watch').href='../'+(ascii?'?name='+encodeURIComponent(ascii):'');
       document.getElementById('ask').style.display='none';
       document.getElementById('done').style.display='block';
-      b.disabled=false; b.textContent='Send it to me';
+      const dash='https://kinder-care-roadmap.lovable.app/?name='+encodeURIComponent(first);
+      document.getElementById('dash').href=dash;
+      setTimeout(()=>location.assign(dash),2500);
+      b.disabled=false; b.textContent='Start my welcome';
     },1200);
   });
   document.getElementById('again').addEventListener('click',()=>{
