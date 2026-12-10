@@ -1387,7 +1387,7 @@ document.fonts.load(`800 40px ${FF}`).then(()=>document.fonts.ready).then(loadPh
     document.querySelectorAll('a[href*="{{First_Name}}"],a[data-tpl]').forEach(a=>{ if(!a.dataset.tpl) a.dataset.tpl=a.getAttribute('href');
       const t=a.dataset.tpl; a.href=nm? t.split('{{First_Name}}').join(encodeURIComponent(nm)) : t.replace(/[?&]name=\{\{First_Name\}\}/,''); }); };
   if(new URLSearchParams(location.search).get('embed')==='1'){ document.documentElement.classList.add('embed');
-    const st=document.createElement('style'); st.textContent='html.embed header,html.embed .watch-cta{display:none!important}html.embed body{background:transparent}html.embed .player{padding:0}html.embed #tab-video{margin:0!important;padding:0!important}'; document.head.appendChild(st); }
+    const st=document.createElement('style'); st.textContent='html.embed header,html.embed .watch-cta{display:none!important}html.embed body{background:transparent}html.embed .player{padding:0}html.embed #tab-video{margin:0 auto!important;padding:0!important}'; document.head.appendChild(st); }
   window.addEventListener('load',fillLinks); document.addEventListener('click',fillLinks,true); window.addEventListener('hashchange',fillLinks); setTimeout(fillLinks,1500);
 }
 </script>
